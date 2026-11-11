@@ -167,7 +167,9 @@ Rcpp::List bvar_mgig_cpp(
     
     if (debug) Rcout << " sample V" << endl;
     if ( V_sampler == 2 ) {
-      aux_V                 = sample_V_mgig( aux_V, aux_A, aux_Sigma_inv, prior );
+      try {
+        aux_V                 = sample_V_mgig( aux_V, aux_A, aux_Sigma_inv, prior );
+      } catch (std::exception &ex) {}
       aux_V_inv             = inv_sympd(aux_V);
     } else if ( V_sampler == 3 ) {
       vec V_diag            = sample_V_gig( aux_A, aux_Sigma_inv, prior );
